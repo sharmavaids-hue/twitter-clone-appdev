@@ -1,16 +1,86 @@
-// Tweet.js
 import React, { useState } from 'react';
 
-/* 
-Create a new componnet called 'Tweet' make sure to pass down all the props you will need.
-You will also need to use 'useState' for two variables. Then you want to create an event
-handler for when the user clicks 'like'. You can ue whatever h1s or h2s or HTML elements that 
-you want for your tweet, just make sure all the information from the screenshot I sent is there.
-Also, if the post isn't liked already, then you want to display a white heart "🤍" otherwise, 
-display a red heart "❤️" make sure to increase or decrease the like counter appropriately.
-Theres a 'tweet' class you can use to style your tweet.
-*/
+// Define the props based on what is inside data.ts
+interface TweetProps {
+  username: string;
+  content: string;
+  likes: number;
+  timestamp: string;
+}
 
+const Tweet: React.FC<TweetProps> = ({ username, content, likes, timestamp }) => {
+  // Requirement: Use 'useState' for two variables
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(likes);
 
+  // Requirement: Create an event handler for when the user clicks 'like'
+  const handleLike = () => {
+    if (isLiked) {
+      setIsLiked(false);
+      setLikeCount(likeCount - 1); // Decrease if unliking
+    } else {
+      setIsLiked(true);
+      setLikeCount(likeCount + 1); // Increase if liking
+    }
+  };
 
-// export default Tweet;
+  return (
+    // Requirement: Use the 'tweet' class
+    <div className="tweet" style={styles.tweetContainer}>
+      <div style={styles.header}>
+        <h3 style={styles.username}>@{username}</h3>
+        <span style={styles.timestamp}>{timestamp}</span>
+      </div>
+      
+      <p style={styles.content}>{content}</p>
+      
+      <button onClick={handleLike} style={styles.likeButton}>
+        {/* Requirement: Display appropriate heart based on state */}
+        {isLiked ? "❤️" : "🤍"} {likeCount}
+      </button>
+    </div>
+  );
+};
+
+// Adding some basic inline styles to make it look clean without needing an external CSS file
+const styles = {
+  tweetContainer: {
+    border: '1px solid #e1e8ed',
+    borderRadius: '12px',
+    padding: '15px',
+    marginBottom: '15px',
+    fontFamily: 'sans-serif',
+    backgroundColor: '#fff',
+  },
+  header: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    marginBottom: '8px',
+  },
+  username: {
+    margin: 0,
+    color: '#1da1f2',
+  },
+  timestamp: {
+    color: '#657786',
+    fontSize: '0.9em',
+  },
+  content: {
+    margin: '0 0 12px 0',
+    fontSize: '1em',
+    lineHeight: '1.4',
+  },
+  likeButton: {
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    fontSize: '1em',
+    color: '#657786',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+  }
+};
+
+export default Tweet;
