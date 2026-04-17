@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-// Define the props based on what is inside data.ts
 interface TweetProps {
   username: string;
   content: string;
@@ -9,23 +8,19 @@ interface TweetProps {
 }
 
 const Tweet: React.FC<TweetProps> = ({ username, content, likes, timestamp }) => {
-  // Requirement: Use 'useState' for two variables
+  // Using exactly ONE state variable
   const [isLiked, setIsLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(likes);
 
-  // Requirement: Create an event handler for when the user clicks 'like'
   const handleLike = () => {
-    if (isLiked) {
-      setIsLiked(false);
-      setLikeCount(likeCount - 1); // Decrease if unliking
-    } else {
-      setIsLiked(true);
-      setLikeCount(likeCount + 1); // Increase if liking
-    }
+    // Simply toggle the boolean between true and false
+    setIsLiked(!isLiked);
   };
 
+  // Calculate the displayed likes dynamically
+  // If isLiked is true, add 1 to the base likes. Otherwise, show the base likes.
+  const displayLikes = isLiked ? likes + 1 : likes;
+
   return (
-    // Requirement: Use the 'tweet' class
     <div className="tweet" style={styles.tweetContainer}>
       <div style={styles.header}>
         <h3 style={styles.username}>@{username}</h3>
@@ -35,14 +30,12 @@ const Tweet: React.FC<TweetProps> = ({ username, content, likes, timestamp }) =>
       <p style={styles.content}>{content}</p>
       
       <button onClick={handleLike} style={styles.likeButton}>
-        {/* Requirement: Display appropriate heart based on state */}
-        {isLiked ? "❤️" : "🤍"} {likeCount}
+        {isLiked ? "❤️" : "🤍"} {displayLikes}
       </button>
     </div>
   );
 };
 
-// Adding some basic inline styles to make it look clean without needing an external CSS file
 const styles = {
   tweetContainer: {
     border: '1px solid #e1e8ed',
